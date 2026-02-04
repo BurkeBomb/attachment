@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Attachment vs Connection — Quick Check</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#121925;
+      --card2:#0f1620;
+      --text:#e8eef7;
+      --muted:#a7b3c6;
+      --line:#223047;
+      --accent:#8b5cf6;
+      --accent2:#22c55e;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+      --shadow: 0 12px 40px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      background: radial-gradient(1200px 700px at 20% -10%, rgba(139,92,246,.25), transparent 55%),
+                  radial-gradient(900px 600px at 95% 10%, rgba(34,197,94,.18), transparent 50%),
+                  linear-gradient(180deg, #070a0f, var(--bg));
+      color:var(--text);
+      line-height:1.35;
+    }
+    header{
+      padding:28px 18px 10px;
+      max-width:920px;
+      margin:0 auto;
+    }
+    .title{
+      font-size: clamp(22px, 3vw, 34px);
+      margin:0 0 6px;
+      letter-spacing:.2px;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .wrap{
+      max-width:920px;
+      margin:0 auto;
+      padding:14px 18px 36px;
+    }
+    .grid{
+      display:grid;
+      gap:14px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 880px){
+      .grid{grid-template-columns: 1.35fr .65fr;}
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{ padding:18px; }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin:0 0 10px;
+      font-size:16px;
+    }
+    .pill{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .q{
+      padding:14px 14px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: 14px;
+      background: rgba(0,0,0,.18);
+      margin-bottom:12px;
+    }
+    .q h3{
+      margin:0 0 10px;
+      font-size:14px;
+      font-weight:650;
+    }
+    .opts{
+      display:grid;
+      gap:10px;
+    }
+    .opt{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:10px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.03);
+      cursor:pointer;
+      transition: transform .06s ease, border-color .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .opt:hover{
+      transform: translateY(-1px);
+      border-color: rgba(139,92,246,.35);
+      background: rgba(139,92,246,.08);
+    }
+    .opt input{ margin-top:3px; }
+    .opt span{ color:var(--muted); font-size:13px;}
+    .opt strong{ color:var(--text); font-weight:650;}
+    .controls{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    button{
+      appearance:none;
+      border:0;
+      border-radius: 12px;
+      padding:10px 12px;
+      font-weight:650;
+      cursor:pointer;
+      background: rgba(139,92,246,.18);
+      color: var(--text);
+      border:1px solid rgba(139,92,246,.45);
+      transition: transform .06s ease, background .12s ease;
+    }
+    button:hover{ transform: translateY(-1px); background: rgba(139,92,246,.26); }
+    button.secondary{
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.14);
+      color:var(--muted);
+    }
+    .note{
+      color:var(--muted);
+      font-size:13px;
+      margin:10px 0 0;
+    }
+    .side .inner{ padding:18px; }
+    .result{
+      padding:14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.25);
+    }
+    .scoreline{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin:0 0 10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .badge b{ color:var(--text); }
+    .headline{
+      margin:0 0 8px;
+      font-size:16px;
+    }
+    .msg{ margin:0; color:var(--muted); font-size:13px; }
+    .rule{
+      margin-top:12px;
+      padding:12px;
+      border-radius: 14px;
+      border:1px solid rgba(34,197,94,.25);
+      background: rgba(34,197,94,.08);
+      color:var(--text);
+      font-size:13px;
+    }
+    .rule b{ color: #d7ffe4; }
+    .foot{
+      margin-top:14px;
+      padding-top:12px;
+      border-top:1px dashed rgba(255,255,255,.14);
+      color:var(--muted);
+      font-size:12px;
+    }
+    .tiny{
+      font-size:12px;
+      color:var(--muted);
+      margin:0;
+    }
+    .status{
+      margin-top:10px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* NEW: Summary section */
+    .summary-card{
+      margin-top:14px;
+    }
+    .summary{
+      display:grid;
+      gap:12px;
+    }
+    @media (min-width: 880px){
+      .summary{ grid-template-columns: 1fr 1fr; }
+    }
+    .summaryBox{
+      padding:14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.22);
+    }
+    .summaryBox h3{
+      margin:0 0 8px;
+      font-size:14px;
+      font-weight:750;
+    }
+    .summaryBox p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+    .summaryBox b{ color:var(--text); }
+    .why{
+      margin-top:12px;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid rgba(139,92,246,.25);
+      background: rgba(139,92,246,.10);
+      color:var(--text);
+      font-size:13px;
+    }
+    .why b{ color:#efe7ff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="title">Attachment vs Connection — Quick Check</h1>
+    <p class="subtitle">For when your head is loud and you need a simple truth-check. Answer fast. No overthinking.</p>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <div class="inner">
+          <div class="section-title">
+            <span>6 questions • choose A or B</span>
+            <span class="pill">A = attachment alarm • B = connection</span>
+          </div>
+
+          <form id="quiz">
+            <div class="q" data-q="1">
+              <h3>1) When they don’t reply or pull back, what happens first?</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q1" value="A" />
+                  <div><strong>A.</strong> <span>I feel uneasy, restless, maybe panicky</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q1" value="B" />
+                  <div><strong>B.</strong> <span>I feel curious or disappointed, but grounded</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="q" data-q="2">
+              <h3>2) What’s driving the urge to reach out right now?</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q2" value="A" />
+                  <div><strong>A.</strong> <span>I need reassurance or relief</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q2" value="B" />
+                  <div><strong>B.</strong> <span>I want to share something meaningful</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="q" data-q="3">
+              <h3>3) If I don’t hear from them today, I feel:</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q3" value="A" />
+                  <div><strong>A.</strong> <span>Less secure in myself</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q3" value="B" />
+                  <div><strong>B.</strong> <span>Mostly the same about who I am</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="q" data-q="4">
+              <h3>4) Am I okay with the outcome either way?</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q4" value="A" />
+                  <div><strong>A.</strong> <span>No — I need this to go a certain way</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q4" value="B" />
+                  <div><strong>B.</strong> <span>Yes — even if it hurts a bit</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="q" data-q="5">
+              <h3>5) Right now my body feels:</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q5" value="A" />
+                  <div><strong>A.</strong> <span>Tight, buzzing, activated, uneasy</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q5" value="B" />
+                  <div><strong>B.</strong> <span>Calm, open, steady</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="q" data-q="6">
+              <h3>6) If a friend were in this situation, I’d tell them:</h3>
+              <div class="opts">
+                <label class="opt">
+                  <input type="radio" name="q6" value="A" />
+                  <div><strong>A.</strong> <span>“Do something so you don’t lose them”</span></div>
+                </label>
+                <label class="opt">
+                  <input type="radio" name="q6" value="B" />
+                  <div><strong>B.</strong> <span>“Breathe — you’re okay either way”</span></div>
+                </label>
+              </div>
+            </div>
+
+            <div class="controls">
+              <button type="button" id="calcBtn">Calculate</button>
+              <button type="button" class="secondary" id="resetBtn">Reset</button>
+            </div>
+            <p class="note">Tip: If it feels urgent, it’s probably attachment. If it feels steady, it’s probably connection.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="card side">
+        <div class="inner">
+          <div class="section-title">
+            <span>Result</span>
+            <span class="pill">instant read</span>
+          </div>
+
+          <div class="result" id="resultBox" aria-live="polite">
+            <div class="scoreline">
+              <span class="badge">A’s: <b id="aCount">0</b></span>
+              <span class="badge">B’s: <b id="bCount">0</b></span>
+              <span class="badge">Answered: <b id="answered">0</b>/6</span>
+            </div>
+
+            <h2 class="headline" id="headline">Answer the questions, then hit “Calculate”.</h2>
+            <p class="msg" id="msg">
+              This isn’t a diagnosis — it’s a clarity tool. You’re not “too much.” Your nervous system is just trying to keep you safe.
+            </p>
+
+            <div class="rule" id="ruleBox" style="display:none;">
+              <b>Rule:</b> If it feels urgent, pause first. Regulate your body, then decide what to do.
+            </div>
+
+            <div class="status" id="status"></div>
+
+            <div class="foot">
+              <p class="tiny">
+                Reminder: An avoidant person isn’t “bad.” An anxious person isn’t “weak.” Both are learned protection strategies.
+                The goal is to respond on purpose — not react on panic.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- NEW: Brief summary below -->
+    <div class="card summary-card">
+      <div class="inner">
+        <div class="section-title">
+          <span>Brief summary: anxious vs avoidant</span>
+          <span class="pill">why it exists</span>
+        </div>
+
+        <div class="summary">
+          <div class="summaryBox">
+            <h3>Anxious attachment (the “reach” reflex)</h3>
+            <p>
+              When connection feels shaky, the nervous system hits the alarm.
+              Your brain starts scanning for threats, silence feels loud, and reassurance feels like oxygen.
+              It’s not “needy” — it’s your body trying to prevent loss.
+            </p>
+          </div>
+
+          <div class="summaryBox">
+            <h3>Avoidant attachment (the “step back” reflex)</h3>
+            <p>
+              When emotions get intense, the nervous system protects itself by creating space.
+              Closeness can feel overwhelming, so distance becomes relief.
+              It’s not “cold” — it’s self-protection learned over time.
+            </p>
+          </div>
+        </div>
+
+        <div class="why">
+          <b>Why these patterns exist:</b>
+          Both styles are survival skills learned from experience. They formed because they once worked.
+          The anxious system learned “stay close to stay safe.”
+          The avoidant system learned “stay independent to stay safe.”
+          Nobody is the bad guy — but the cycle becomes toxic when one person chases and the other disappears.
+          The fix starts with slowing urgency, naming the pattern, and choosing calmer actions.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function(){
+      const quiz = document.getElementById('quiz');
+      const calcBtn = document.getElementById('calcBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const aCountEl = document.getElementById('aCount');
+      const bCountEl = document.getElementById('bCount');
+      const answeredEl = document.getElementById('answered');
+      const headlineEl = document.getElementById('headline');
+      const msgEl = document.getElementById('msg');
+      const ruleBox = document.getElementById('ruleBox');
+      const statusEl = document.getElementById('status');
+
+      function getAnswers(){
+        const answers = [];
+        for(let i=1;i<=6;i++){
+          const v = quiz.querySelector(`input[name="q${i}"]:checked`);
+          answers.push(v ? v.value : null);
+        }
+        return answers;
+      }
+
+      function calculate(){
+        const answers = getAnswers();
+        const answered = answers.filter(Boolean).length;
+
+        let a = 0, b = 0;
+        answers.forEach(v => {
+          if(v === 'A') a++;
+          if(v === 'B') b++;
+        });
+
+        aCountEl.textContent = String(a);
+        bCountEl.textContent = String(b);
+        answeredEl.textContent = String(answered);
+
+        ruleBox.style.display = answered >= 3 ? 'block' : 'none';
+
+        if(answered < 3){
+          headlineEl.textContent = "Not enough data yet.";
+          msgEl.textContent = "Answer at least 3 questions for a useful read. Quick and honest beats perfect.";
+          statusEl.textContent = "";
+          return;
+        }
+
+        if(a >= 4){
+          headlineEl.textContent = "Mostly Attachment Activation (Anxious Alarm).";
+          msgEl.textContent =
+            "This looks like nervous-system panic more than connection. Don’t chase reassurance right now. Breathe, ground, and give it 20–40 minutes before you decide to text or explain.";
+          statusEl.textContent = "Move: drink water, breathe slow (4 seconds in / 6 out), and do one practical task before contacting them.";
+          return;
+        }
+
+        if(b >= 4){
+          headlineEl.textContent = "Mostly Connection (Grounded Interest).";
+          msgEl.textContent =
+            "You’re present and steady. If you reach out, do it from choice—not pressure. Share something real, keep it simple, and let the response be what it is.";
+          statusEl.textContent = "Move: send one clear message (not five), then return to your life.";
+          return;
+        }
+
+        headlineEl.textContent = "Mixed — Pause and Regulate First.";
+        msgEl.textContent =
+          "You’ve got both connection and activation happening. Treat the anxiety first, then decide. If you act while activated, you’ll probably create the exact outcome you fear.";
+        statusEl.textContent = "Move: name the feeling out loud, relax your jaw/shoulders, and wait 20 minutes before any big talk.";
+      }
+
+      function resetAll(){
+        quiz.reset();
+        aCountEl.textContent = "0";
+        bCountEl.textContent = "0";
+        answeredEl.textContent = "0";
+        headlineEl.textContent = "Answer the questions, then hit “Calculate”.";
+        msgEl.textContent = "This isn’t a diagnosis — it’s a clarity tool. You’re not “too much.” Your nervous system is just trying to keep you safe.";
+        ruleBox.style.display = "none";
+        statusEl.textContent = "";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      quiz.addEventListener('change', () => {
+        // optional: auto-calc after each answer
+        // calculate();
+      });
+
+      calcBtn.addEventListener('click', calculate);
+      resetBtn.addEventListener('click', resetAll);
+    })();
+  </script>
+</body>
+</html>
